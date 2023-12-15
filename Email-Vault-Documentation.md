@@ -140,7 +140,6 @@ EmailVaultSecret {
 }
 ```
 ### External methods and how they access relayer data
-
 #### `getEmailVaultInfo`
 
 LOGIN/REGISTER ON NEW DEVICE:
@@ -174,25 +173,29 @@ This method does this for every such operation:
  - return all operations to the relayer. The ones this device can fulfill (for the keys its keystore has) also should have a value property. 
  
 ## Integration in the extension/app
+Some of these methods would require a valid magicLink key that is stored initernaly in the controller and is not exposed to the FE. If the magiclink key has expired the controller's state will have perperty `.currentState = WaitingEmailConfirmation` which should prompt the user  to check their email inbox and click the sent magic link.
+If the currentState is `Loading` normal loading should be displayed
+If `Ready` all good.
 
 ### login/register with email
 
 call `controller.getEmailVaultInfo` 
-This will import emails accounts as view only. New data will be available in the controllers state. 
+This will add all data associated with the email in the controller state. This method should be called once in a while for updating the local state.
 
 ### keystore backup
 
 call `controller.uploadKeyStoreSecret`
 
+This will generate new keystore secret and send it to the relayer.
 Will most likely be triggered only on login/register if the user has ticked the checkbox.
 
-### keystore sync
+### keystore recovery
 
 call `controller.recoverKeyStore`
 
-Should decrypt the keystore is the secret is available in the relayer. The FE should prompt the user for new password.
+Should decrypt the keystore if the secret is available in the relayer. The FE should prompt the user for new password.
 
-### to sync keys email's signer keys
+### to sync email's accounts signer keys
 
 call `controller.requestKeysSync` 
 This will start polling until a device with the keys has  fulfilled the request
