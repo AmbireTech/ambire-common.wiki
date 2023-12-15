@@ -110,25 +110,31 @@ emailVaultStates {
     email: { [email: string]: EmailVaultData }
     criticalError?: Error
     errors?: Error[]
-}```
-```EmailVaultData {
+}
+```
+```
+EmailVaultData {
   recoveryKey: string
   email: string
   availableAccounts: { [addr: string]: EmailVaultAccountInfo }
   availableSecrets: { [key: string]: EmailVaultSecret }
   operations: Operation[]
-}```
+}
+```
 ```
 EmailVaultAccountInfo {
   addr: AccountId
   associatedKeys: string[]
   creation: AccountCreation | null
-}```
-```EmailVaultSecret {
+}
+```
+```
+EmailVaultSecret {
   key: string
   value?: string
   type: SecretType
-}```
+}
+```
 ### External methods and how they access relayer data
 
 #### `getEmailVaultInfo`
