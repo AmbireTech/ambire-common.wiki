@@ -101,6 +101,39 @@ GET `/retrieveKeyStoreSecret/:email/:uid/:magicLinkKey`
 
 Get the secret for keystore with keystoreId = uid
 
-# Controller (ambire-common)
-## Communication
-# Integration in the extension/app
+## Controller (ambire-common)
+### External methods and how they access relayer data
+
+#### `getEmailVaultInfo`
+
+LOGIN/REGISTER ON NEW DEVICE:
+ - sends request for magic link
+ - starts polling the relayer for EV info until magic link is confirmed via email inbox
+ - once confimed the EV info is retrieve and its accounts are view only
+
+#### `uploadKeyStoreSecret`
+- creates new random keystore secret and adds it to the keystore
+- uploads [new keystoreSecret, device keystoreId] to the relayer
+
+#### `recoverKeyStore`
+- requests the keystore secret from the relayer by providing its keystoreId
+- decripts its keystore (should also later ask the user for password, but that should be FE logic)
+
+
+#### `requestKeysSync`
+when an email account is loaded as view only after login on new device, there are no private keys for it's signers. This method initiates the syncing of keys.
+- sends operation `{requestType: 'requestKeySync',requester: keyStoreUid,key}` to the relayer
+- starts polling untill the requests is fulfilled  (in the mean time the user goes to his/her other device to approve the sync)
+- imports the key via `this.#keyStore.importKeyWithPublicKeyEncryption(op.value.privateKey, op.value.label)` 
+
+NOTE: we do not need to pass the public key with which the `op.value.privateKey` has been encrypted because the keystore is not expected to be able to decrypt with anything else.
+
+#### `fulfillSyncRequests`
+We are assuming at least one device other than requesting device will have the app/exension open. This device will request EV info from the relayer and if there are operations with type 'sync store' in it this method should be called to do the syncing. 
+This method does this for every such operation:
+ - looks for the requested key to sync in its keystore
+ - if available export it from the keystore encrypted with the `opration.requester` (the other devices keystoreId) using `this.#keyStore.exportKeyWithPublicKeyEncryption(op.key,op.requester)`.
+ - add a value property to the operation that is equal to `{label, privateKey: encryptedPrivateKey}`
+ - return all operations to the relayer. The ones this device can fulfill (for the keys its keystore has) also should have a value property. 
+ 
+## Integration in the extension/app
