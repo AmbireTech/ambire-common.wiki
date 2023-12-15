@@ -102,7 +102,9 @@ GET `/retrieveKeyStoreSecret/:email/:uid/:magicLinkKey`
 Get the secret for keystore with keystoreId = uid
 
 ## Controller (ambire-common)
+
 ### State of the contoller
+
 ```emailVaultStates {
     email: { [email: string]: EmailVaultData }
     criticalError?: Error
