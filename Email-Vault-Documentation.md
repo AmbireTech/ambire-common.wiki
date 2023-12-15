@@ -1,0 +1,106 @@
+## A/M
+V1 account's data is currently stored in our `identities` collection. Each document has a `meta` property that stores data about the user's email. Our main goal is to move all email-related data outside of the `identities` collection into `emailVaults`
+The initial idea is outlined [here](https://github.com/AmbireTech/relayer/issues/445) but is not up-to-date and some parts are deprecated
+
+## Relayer
+### DB structure
+#### Email Vault
+Each **Email Vault _(EV)_** stores an **email address** and a **list of secrets** related to all accounts (to be determined if initial version will support multiple or just one) associated with that email address. (Currently we support only one identity per email) 
+These **secrets** can be:
+ - **recoveryKey** 
+This contains 1) the signer key for the users identity and 2) half of a mnemonic for it's private key (the other half is on the relayer and same for everyone). Every EV should contain a recoveryKey. 
+
+```
+RecoveryKey {
+key: string // signer key for the identity
+value: string // half of the mnemonic for the private key + the email
+type: "recoveryKey"
+}
+```
+ - **keyStore**
+This contains 1) secret data that can be used to decrypt a device's keyStore and 2) keystore's id that is device specific. This is used in case of forgotten device password. Each used device might result in storing a 'keyStore' secret in the EV of the email. If the user has not logged the identity on any device or has decided not to enable the device's keystore recovery there will not be a record in of type **keyStore** in the EV for the email.
+```
+KeystoreSecret {
+key: string // the device keyStore Id
+value: string // piece of secret data that can be used to decrypt a specific device's keystore
+type: "recoveryKey"
+}
+```
+## Authentication
+We have decided to use two types of keys for user authentication and authorization - **Magic keys** and **session keys**
+ - **Magic keys** are requested via simple GET request from the FE. After making such request, the relayer sends confirmation email with magic link. After clicking the link, the magiclink key is market as approved for limited time (3 minutes) and the EV creation in complete. Having a verified magiclink key grant's access to all EV routes in the relayer.
+- **session keys** practically don't expire and are used for getting data and executing less critical actions on the relayer for the EV.
+
+## Routes
+### Used for authorization
+Requests magic link key for email with no EV. Sends confirmation email with magic link
+
+GET `/requestKey/:email`
+
+This IS the magic link. The secret part is in the last parameter. This is sent to you email inbox. Once accesses the relayer marks `magicLinkKey` as confirmed. The same key was returned after GETing the previous route.
+
+GET `/confirmationKey/:email/:magicLinkKey/:emailSecret`
+
+Request **session key** that doesnt expire with the confirmed **magicLinkKey**
+
+GET `/getSessionKey/:email/:magicLinkKey`
+
+### Require authentication
+Get info about account. Returns more complicated data structure
+
+GET `/emailVaultInfo/:email/:magicLinkKey`
+
+This route is used for key syncing. User should pass **operations** array of **Operation** objects
+
+POST `/operation/:email/:magicLinkKey` { operations }
+
+Operation {
+  id?: string // new requests have no id. The relayer will pick an id if the magicLink is confirmed
+  requestType: string  // could be anything, will be 'sync store' for syncing keystore
+  requester: string // the keystoreId. Acts as a keystore public key for asymmetric encryption of the identity keys.  
+  key: string // the address to which we want the private key. 
+  value?: string // this is returned by the holdder of the private key
+}
+
+If A is primary device and B is a second device that wants to sync keystores, the requests will go like this
+
+B POST -> relayer 
+
+`{
+  requestType: 'sync store'
+  requester: <keystoreBPublicKey> 
+  key: <signersAddress>
+}` and the relayer returns the approved operation Id
+
+Later device A sends
+
+`{
+  id: <operationId>
+  requestType: 'sync store'
+  requester: <keystoreBPublicKey>   
+  key: <signersAddress>
+  value?: <the requested private key to the identity's signer's key encrypted with keystoreBPublicKey>
+}`
+
+And then B gets this info and imports the key, decrypting it with its keystore's private key
+
+GET `/getRecoveryKey/:email/:magicLinkKey`
+
+Get the recovery key for the corresponding email identity.
+
+QUESTION we have three courses of action for the recovery key and number of identities per email
+- one recoveryKey one identity per email (currently working)
+- one recoveryKey multiple identities per email (not sure if changes are required)
+- multiple recoveryKey for each identity (requires changes to the structure)
+
+GET `/addKeyStoreSecret/:email/:magicLinkKey`
+
+Used for keystore recovery. Every keystore can be unlocked with password OR keystore secret that has been backed up on the relayer via this route.
+
+GET `/retrieveKeyStoreSecret/:email/:uid/:magicLinkKey`
+
+Get the secret for keystore with keystoreId = uid
+
+# Controller (ambire-common)
+## Communication
+# Integration in the extension/app
