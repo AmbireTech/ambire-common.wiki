@@ -102,6 +102,30 @@ GET `/retrieveKeyStoreSecret/:email/:uid/:magicLinkKey`
 Get the secret for keystore with keystoreId = uid
 
 ## Controller (ambire-common)
+### State of the contoller
+```emailVaultStates {
+    email: { [email: string]: EmailVaultData }
+    criticalError?: Error
+    errors?: Error[]
+}```
+```EmailVaultData {
+  recoveryKey: string
+  email: string
+  availableAccounts: { [addr: string]: EmailVaultAccountInfo }
+  availableSecrets: { [key: string]: EmailVaultSecret }
+  operations: Operation[]
+}```
+```
+EmailVaultAccountInfo {
+  addr: AccountId
+  associatedKeys: string[]
+  creation: AccountCreation | null
+}```
+```EmailVaultSecret {
+  key: string
+  value?: string
+  type: SecretType
+}```
 ### External methods and how they access relayer data
 
 #### `getEmailVaultInfo`
@@ -137,3 +161,4 @@ This method does this for every such operation:
  - return all operations to the relayer. The ones this device can fulfill (for the keys its keystore has) also should have a value property. 
  
 ## Integration in the extension/app
+### login/register with email
