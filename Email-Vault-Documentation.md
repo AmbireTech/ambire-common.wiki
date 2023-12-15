@@ -105,7 +105,8 @@ Get the secret for keystore with keystoreId = uid
 
 ### State of the contoller
 
-```emailVaultStates {
+```
+emailVaultStates {
     email: { [email: string]: EmailVaultData }
     criticalError?: Error
     errors?: Error[]
