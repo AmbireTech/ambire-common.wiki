@@ -106,12 +106,16 @@ Get the secret for keystore with keystoreId = uid
 ### State of the contoller
 
 ```
-emailVaultStates {
+internal email vault states {
     email: { [email: string]: EmailVaultData }
     criticalError?: Error
     errors?: Error[]
 }
 ```
+Also has: 
+- `currentState` which is `Loading`, `WaitingEmailConfirmation` or `Ready`
+- `banners: Banner[]`
+
 ```
 EmailVaultData {
   recoveryKey: string
@@ -170,4 +174,24 @@ This method does this for every such operation:
  - return all operations to the relayer. The ones this device can fulfill (for the keys its keystore has) also should have a value property. 
  
 ## Integration in the extension/app
+
 ### login/register with email
+
+call `controller.getEmailVaultInfo` to import emails accounts as view only
+
+### keystore backup
+
+call `controller.uploadKeyStoreSecret`
+
+### keystore sync
+
+call `controller.recoverKeyStore`
+
+### to sync keys email's signer keys
+
+call `controller.requestKeysSync` this will start polling until a device with the keys has  fulfilled the request
+NOTE: maybe we should add a new possible state to the controller for `WaitingKeystoreSync` to the already available `Loading`, `WaitingEmailConfirmation` and `Ready`
+
+### to fulfill a sync request
+call `controller.fulfillSyncRequests`
+should happen after the user has clicked on a banner after the FE has detected new operation with 'sync store' type and no value
