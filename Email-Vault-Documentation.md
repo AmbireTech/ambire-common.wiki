@@ -177,21 +177,29 @@ This method does this for every such operation:
 
 ### login/register with email
 
-call `controller.getEmailVaultInfo` to import emails accounts as view only
+call `controller.getEmailVaultInfo` 
+This will import emails accounts as view only. New data will be available in the controllers state. 
 
 ### keystore backup
 
 call `controller.uploadKeyStoreSecret`
 
+Will most likely be triggered only on login/register if the user has ticked the checkbox.
+
 ### keystore sync
 
 call `controller.recoverKeyStore`
 
+Should decrypt the keystore is the secret is available in the relayer. The FE should prompt the user for new password.
+
 ### to sync keys email's signer keys
 
-call `controller.requestKeysSync` this will start polling until a device with the keys has  fulfilled the request
+call `controller.requestKeysSync` 
+This will start polling until a device with the keys has  fulfilled the request
 NOTE: maybe we should add a new possible state to the controller for `WaitingKeystoreSync` to the already available `Loading`, `WaitingEmailConfirmation` and `Ready`
+
 
 ### to fulfill a sync request
 call `controller.fulfillSyncRequests`
-should happen after the user has clicked on a banner after the FE has detected new operation with 'sync store' type and no value
+Should be called after a user has clicked a banner for syncing 
+We are checking if there are sync requests on every `controller.toJSON()`, which triggeres the get for the banners, checking unsynced operations. 
