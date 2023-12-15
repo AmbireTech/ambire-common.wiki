@@ -117,7 +117,7 @@ LOGIN/REGISTER ON NEW DEVICE:
 
 #### `recoverKeyStore`
 - requests the keystore secret from the relayer by providing its keystoreId
-- decripts its keystore (should also later ask the user for password, but that should be FE logic)
+- decripts its keystore (should also ask the user for new password, but that should be FE logic)
 
 
 #### `requestKeysSync`
