@@ -60,13 +60,14 @@ This route is used for key syncing. User should pass **operations** array of **O
 
 POST `/operation/:email/:magicLinkKey` { operations }
 
+```
 Operation {
   id?: string // new requests have no id. The relayer will pick an id if the magicLink is confirmed
   requestType: string  // could be anything, will be 'sync store' for syncing keystore
   requester: string // the keystoreId. Acts as a keystore public key for asymmetric encryption of the identity keys.  
   key: string // the address to which we want the private key. 
   value?: string // this is returned by the holdder of the private key
-}
+}```
 
 If A is primary device and B is a second device that wants to sync keystores, the requests will go like this
 
