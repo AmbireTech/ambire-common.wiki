@@ -74,7 +74,8 @@ If A is primary device and B is a second device that wants to sync keystores, th
 
 B POST -> relayer 
 
-```{
+```
+{
   requestType: 'sync store'
   requester: <keystoreBPublicKey> 
   key: <signersAddress>
@@ -83,7 +84,8 @@ B POST -> relayer
 
 Later device A sends
 
-```{
+```
+{
   id: <operationId>
   requestType: 'sync store'
   requester: <keystoreBPublicKey>   
