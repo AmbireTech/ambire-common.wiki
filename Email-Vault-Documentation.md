@@ -45,6 +45,8 @@ This IS the magic link. The secret part is in the last parameter. This is sent t
 
 GET `/confirmationKey/:email/:magicLinkKey/:emailSecret`
 
+![confirmEmail](https://github.com/AmbireTech/ambire-common/assets/47782945/875e4d25-4caf-4442-94ee-b3a30763e93e)
+
 Request **session key** that doesnt expire with the confirmed **magicLinkKey**
 
 GET `/getSessionKey/:email/:magicLinkKey`
