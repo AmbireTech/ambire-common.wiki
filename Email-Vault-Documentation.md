@@ -91,7 +91,7 @@ Later device A sends
   requestType: 'sync store'
   requester: <keystoreBPublicKey>   
   key: <signersAddress>
-  value?: <the requested private key to the identity's signer's key encrypted with keystoreBPublicKey>
+  value?: <the requested private key to the identity's signer's key, encrypted with keystoreBPublicKey>
 }
 ```
 
