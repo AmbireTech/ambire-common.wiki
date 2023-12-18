@@ -74,21 +74,23 @@ If A is primary device and B is a second device that wants to sync keystores, th
 
 B POST -> relayer 
 
-`{
+```{
   requestType: 'sync store'
   requester: <keystoreBPublicKey> 
   key: <signersAddress>
-}` and the relayer returns the approved operation Id
+}
+``` and the relayer returns the approved operation Id
 
 Later device A sends
 
-`{
+```{
   id: <operationId>
   requestType: 'sync store'
   requester: <keystoreBPublicKey>   
   key: <signersAddress>
   value?: <the requested private key to the identity's signer's key encrypted with keystoreBPublicKey>
-}`
+}
+```
 
 And then B gets this info and imports the key, decrypting it with its keystore's private key
 
