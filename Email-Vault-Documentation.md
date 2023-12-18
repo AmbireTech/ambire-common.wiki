@@ -26,6 +26,10 @@ value: string // piece of secret data that can be used to decrypt a specific dev
 type: "recoveryKey"
 }
 ```
+
+### Operations and syncing keys
+When a user wants to sync key with another device via the relayer they should create an `Operation` via the `/operation/:email/:magicLinkKey` route. All operations are stored in redis with TTL 900 (15 minutes). Operations are retrieved via `/emailVaultInfo/:email/:magicLinkKey` rote.
+
 ## Authentication
 We have decided to use two types of keys for user authentication and authorization - **Magic keys** and **session keys**
  - **Magic keys** are requested via simple GET request from the FE. After making such request, the relayer sends confirmation email with magic link. After clicking the link, the magiclink key is market as approved for limited time (3 minutes) and the EV creation in complete. Having a verified magiclink key grant's access to all EV routes in the relayer.
