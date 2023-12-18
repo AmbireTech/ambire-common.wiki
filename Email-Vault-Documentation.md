@@ -67,7 +67,8 @@ Operation {
   requester: string // the keystoreId. Acts as a keystore public key for asymmetric encryption of the identity keys.  
   key: string // the address to which we want the private key. 
   value?: string // this is returned by the holdder of the private key
-}```
+}
+```
 
 If A is primary device and B is a second device that wants to sync keystores, the requests will go like this
 
@@ -90,6 +91,8 @@ Later device A sends
 }`
 
 And then B gets this info and imports the key, decrypting it with its keystore's private key
+
+![syncingKeys](https://github.com/AmbireTech/ambire-common/assets/47782945/de4e2340-3fea-4be2-a1e2-805c97e0b04e)
 
 GET `/getRecoveryKey/:email/:magicLinkKey`
 
