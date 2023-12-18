@@ -80,7 +80,8 @@ B POST -> relayer
   requester: <keystoreBPublicKey> 
   key: <signersAddress>
 }
-``` and the relayer returns the approved operation Id
+```
+and the relayer returns the approved operation Id
 
 Later device A sends
 
