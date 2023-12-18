@@ -41,11 +41,11 @@ Requests magic link key for email with no EV. Sends confirmation email with magi
 
 GET `/requestKey/:email`
 
+
+![confirmEmail](https://github.com/AmbireTech/ambire-common/assets/47782945/875e4d25-4caf-4442-94ee-b3a30763e93e)
 This IS the magic link. The secret part is in the last parameter. This is sent to you email inbox. Once accesses the relayer marks `magicLinkKey` as confirmed. The same key was returned after GETing the previous route.
 
 GET `/confirmationKey/:email/:magicLinkKey/:emailSecret`
-
-![confirmEmail](https://github.com/AmbireTech/ambire-common/assets/47782945/875e4d25-4caf-4442-94ee-b3a30763e93e)
 
 Request **session key** that doesnt expire with the confirmed **magicLinkKey**
 
