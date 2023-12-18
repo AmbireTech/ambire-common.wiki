@@ -8,7 +8,7 @@ The initial idea is outlined [here](https://github.com/AmbireTech/relayer/issues
 Each **Email Vault _(EV)_** stores an **email address** and a **list of secrets** related to all accounts (to be determined if initial version will support multiple or just one) associated with that email address. (Currently we support only one identity per email) 
 These **secrets** can be:
  - **recoveryKey** 
-This contains 1) the signer key for the users identity and 2) half of a mnemonic for it's private key (the other half is on the relayer and same for everyone). Every EV should contain a recoveryKey. 
+This contains 1) the key that will be used for account recovery and 2) half of a mnemonic for it's private key (the other half is the same for everyone). Every EV should contain a recoveryKey. 
 
 ```
 RecoveryKey {
@@ -18,7 +18,7 @@ type: "recoveryKey"
 }
 ```
  - **keyStore**
-This contains 1) secret data that can be used to decrypt a device's keyStore and 2) keystore's id that is device specific. This is used in case of forgotten device password. Each used device might result in storing a 'keyStore' secret in the EV of the email. If the user has not logged the identity on any device or has decided not to enable the device's keystore recovery there will not be a record in of type **keyStore** in the EV for the email.
+This contains 1) secret data that can be used to decrypt a device's keyStore and 2) keystore's id that is device specific. This is used in case of forgotten device password. Each used device might result in storing a 'keyStore' secret in the EV of the email. If the user has not logged the identity on any device or has decided not to enable the device's keystore recovery there will not be any records of type **keyStore** in the EV for the email.
 ```
 KeystoreSecret {
 key: string // the device keyStore Id
@@ -28,7 +28,7 @@ type: "recoveryKey"
 ```
 
 ### Operations and syncing keys
-When a user wants to sync key with another device via the relayer they should create an `Operation` via the `/operation/:email/:magicLinkKey` route. All operations are stored in redis with TTL 900 (15 minutes). Operations are retrieved via `/emailVaultInfo/:email/:magicLinkKey` rote.
+When a user wants to sync key with another device via the relayer they should create an `Operation` via the `/operation/:email/:magicLinkKey` route. All operations are stored in redis with TTL 900 (15 minutes). Operations are retrieved via `/emailVaultInfo/:email/:magicLinkKey` rote. Diagram in Routes
 
 ## Authentication
 We have decided to use two types of keys for user authentication and authorization - **Magic keys** and **session keys**
