@@ -47,10 +47,11 @@ Validation:
 Simulation:
 TL;DR:
 Provides:
--all movements of tokens
--all addresses from which this txn moves tokens
--the value of the moved tokens
--all addresses we are interacting with and their names
+
+- all movements of tokens
+- all addresses from which this txn moves tokens
+- the value of the moved tokens
+- all addresses we are interacting with and their names
 ```
 {
   "simulation": {
@@ -287,6 +288,5 @@ Provides:
     }
   }
 }
-```
 ```
 - Transaction simulation, risk analysis and 
