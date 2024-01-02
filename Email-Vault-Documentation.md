@@ -28,7 +28,7 @@ type: "recoveryKey"
 ```
 
 ### Operations and syncing keys
-When a user wants to sync key with another device via the relayer they should create an `Operation` via the `/operation/:email/:magicLinkKey` route. All operations are stored in redis with TTL 900 (15 minutes). Operations are retrieved via `/emailVaultInfo/:email/:magicLinkKey` rote. Diagram in [Routes](#routes)
+When a user wants to sync key with another device via the relayer they should create an `Operation` via the `/operation/:email/:magicLinkKey` route. All operations are stored in redis with TTL 900 (15 minutes). Operations are retrieved via `/emailVaultInfo/:email/:magicLinkKey` route. Diagrams listed in [Routes](#routes)
 
 ## Authentication
 We have decided to use two types of keys for user authentication and authorization - **Magic keys** and **session keys**
