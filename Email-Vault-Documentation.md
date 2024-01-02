@@ -103,18 +103,13 @@ GET `/getRecoveryKey/:email/:magicLinkKey`
 
 Get the recovery key for the corresponding email identity.
 
-QUESTION we have three courses of action for the recovery key and number of identities per email
-- one recoveryKey one identity per email (currently working)
-- one recoveryKey multiple identities per email (not sure if changes are required)
-- multiple recoveryKey for each identity (requires changes to the structure)
+Used for keystore recovery. Every keystore can be unlocked with password OR keystore secret that has been backed up on the relayer via this route.
 
 GET `/addKeyStoreSecret/:email/:magicLinkKey`
 
-Used for keystore recovery. Every keystore can be unlocked with password OR keystore secret that has been backed up on the relayer via this route.
+Get the secret for keystore with keystoreId = uid
 
 GET `/retrieveKeyStoreSecret/:email/:uid/:magicLinkKey`
-
-Get the secret for keystore with keystoreId = uid
 
 ## Controller (ambire-common)
 
