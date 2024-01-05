@@ -1,8 +1,12 @@
 Things they provide that we dont have:
 Domain analysis
+
 TL:DR:
+
 - risk score between 0 and 1
+
 - who the dapp is impersonating
+
 ```
 [
   {
@@ -62,9 +66,13 @@ Blocklist:
 - maintained list of malicious dapps, GETable by clients
 
 Simulation of historical transaction
+
 TL;DR 
+
 in: ixId and signer account
+
 out:
+
 - mapping EAO/ACCOUNT=>{human readable,moved asset, balance before and after,}[]
 
 ```{
