@@ -3,7 +3,8 @@ Domain analysis
 TL:DR:
 - risk score between 0 and 1
 - who the dapp is impersonating
-```[
+```
+[
   {
     "domain": "magicedennss.it",
     "status": "PROCESSED",
@@ -55,7 +56,8 @@ TL:DR:
     ],
     "warnings": []
   }
-]```
+]
+```
 Blocklist:
 - maintained list of malicious dapps, GETable by clients
 
