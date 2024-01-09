@@ -61,8 +61,9 @@ Blowfish
 ***
 
 Simulate transactions:
+
 Blockaid:
-- very easy to use validation and simulation bulk of transactions
+- validation and simulation for bulk of transactions
 - provides data about
   - in and out tokens and their $value for all addresses
   - all contract addresses that are triggered with their names
