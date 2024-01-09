@@ -69,4 +69,15 @@ Blockaid:
   - basic humanization for movement of tokens
   - total usd diffs
 
+Blowfish:
+- simulation failed when passing data for a swap
 
+***
+
+Signed messages:
+Blockaid:
+- no
+Redefine:
+- Server errors
+Blowfish:
+- yes
