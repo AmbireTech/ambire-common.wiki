@@ -72,12 +72,44 @@ Blockaid:
 Blowfish:
 - simulation failed when passing data for a swap
 
+Redefine:
+- balance changes just for the user account
+- short and long descriptions of the issues
+```
+[
+        {
+          "description": {
+            "short": "This token has low trading activity on reputable DEXs during the past 7 days",
+            "long": "This token has been traded 40 times on active pools in the last 7 days, it seems to have low public interest and could lack sufficient liquidity, meaning that selling this token would be difficult/impossible depending on the position size"
+          },
+          "category": "TOKEN_LIQUIDITY",
+          "severity": {
+            "code": 1,
+            "label": "LOW"
+          }
+        },
+        {
+          "description": {
+            "short": "One of the EOA holders of this token owns a 11.3965 % of the total supply",
+            "long": "The token has a 11.3965 % of its total supply held in a single wallet, meaning there is a risk that they could dump their holdings on the market and cause a substantial price drop"
+          },
+          "category": "DISTRIBUTION_OF HOLDINGS",
+          "severity": {
+            "code": 1,
+            "label": "LOW"
+          }
+        }
+      ]
+```
 ***
 
 Signed messages:
+
 Blockaid:
 - no
+
 Redefine:
 - Server errors
+
 Blowfish:
 - yes
