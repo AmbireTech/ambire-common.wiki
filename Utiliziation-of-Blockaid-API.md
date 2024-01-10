@@ -44,6 +44,52 @@ Validation:
   }
 }
 ```
+Fr malicious dapp
+```
+{
+  status: 'hit',
+  url: 'doc-opensea.com',
+  scan_start_time: '2024-01-07T20:27:38.911000',
+  scan_end_time: '2024-01-07T20:33:38.356000',
+  malicious_score: 1,
+  is_reachable: true,
+  is_web3_site: true,
+  is_malicious: true,
+  attack_types: {
+    raw_ether_transfer: { score: 1, threshold: 1, features: {} },
+    blur_farming: { score: 1, threshold: 1, features: {} },
+    malicious_network_interaction: { score: 1, threshold: 1, features: {} },
+    malicious_sdk: { score: 1, threshold: 1, features: {} }
+  },
+  network_operations: [
+    'api.cloudweb3-api.com',
+    'cloudflare-eth.com',
+    'doc-opensea.com',
+    'eth.llamarpc.com',
+    'explorer-api.walletconnect.com',
+    'fonts.googleapis.com',
+    'fonts.gstatic.com',
+    'ipapi.co',
+    'jsdelivr.net',
+    'rpc.cloudweb3-api.com',
+    'rpc.walletconnect.com',
+    'unpkg.com',
+    'verify.walletconnect.org'
+  ],
+  json_rpc_operations: [
+    'eth_accounts',
+    'eth_chainId',
+    'eth_requestAccounts',
+    'eth_sendTransaction',
+    'eth_signTypedData_v4'
+  ],
+  contract_write: {
+    contract_addresses: [ '0xa12a679e521983b871efef34049ace12274cf9ef' ],
+    functions: {}
+  },
+  contract_read: { contract_addresses: [], functions: {} }
+}
+```
 Simulation:
 TL;DR:
 Provides:
