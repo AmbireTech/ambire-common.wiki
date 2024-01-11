@@ -155,7 +155,45 @@ Blockaid:
 - no
 
 Redefine:
-- Server errors
+```
+"insights":{
+         "issues":[
+            {
+               "description":{
+                  "short":"You are listing your NFT for free",
+                  "long":"You are listing your NFT for free"
+               },
+               "category":"GENERAL",
+               "severity":{
+                  "code":4,
+                  "label":"CRITICAL"
+               }
+            }
+         ],
+         "verdict":{
+            "code":4,
+            "label":"CRITICAL"
+         }
+      }"insights":{
+         "issues":[
+            {
+               "description":{
+                  "short":"You are listing your NFT for free",
+                  "long":"You are listing your NFT for free"
+               },
+               "category":"GENERAL",
+               "severity":{
+                  "code":4,
+                  "label":"CRITICAL"
+               }
+            }
+         ],
+         "verdict":{
+            "code":4,
+            "label":"CRITICAL"
+         }
+      }
+```
 
 Blowfish:
 - yes
