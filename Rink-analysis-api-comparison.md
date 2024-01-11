@@ -197,3 +197,7 @@ Redefine:
 
 Blowfish:
 - yes
+
+***
+Rabby on security
+![image](https://github.com/AmbireTech/ambire-common/assets/47782945/87fc702b-f0b9-42b9-acf6-9b47d600a1b7)
