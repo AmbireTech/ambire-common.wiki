@@ -335,4 +335,73 @@ Provides:
   }
 }
 ```
-- Transaction simulation, risk analysis and 
+- Typed messages
+```
+validation {
+    "result_type": "Malicious",
+    "description": "A known malicious address is involved in the transaction",
+    "reason": "transfer_farming",
+    "classification": "known_malicious",
+    "features": []
+  }
+```
+```
+  "simulation": {
+    "assets_diffs": {
+      [paritcipantAddress:string]: {
+          "asset": {...},
+          "in": [...],
+          "out": [...]
+        }[]
+    },
+    "total_usd_diff": {
+      [paritcipantAddress:string]: {
+        "in": "0.000000000000002551",
+        "out": "0.0",
+        "total": "0.000000000000002551"
+      }
+    },
+    "exposures": {},
+    "total_usd_exposure": {},
+    "address_details": {
+      [paritcipantAddress:string]: {
+        "name_tag": string,
+        "contract_name": string
+      }
+    },
+    "account_summary": {
+      "assets_diffs": [
+        {
+          "asset": {
+            "type": "NATIVE",
+            "name": "Ether",
+            "symbol": "ETH",
+            "chain_name": "Ethereum Mainnet",
+            "chain_id": 1,
+            "decimals": 18,
+            "logo_url": "https://cdn.blockaid.io/chain/ethereum"
+          },
+          "in": [
+            {
+              "usd_price": "0.000000000000002551",
+              "summary": "Received 0 ETH",
+              "value": "0.000000000000000001",
+              "raw_value": "0x1"
+            }
+          ],
+          "out": []
+        }[],
+      ],
+      "total_usd_diff": {
+        "in": "0.000000000000002551",
+        "out": "0.0",
+        "total": "0.000000000000002551"
+      },
+      "exposures": [],
+      "total_usd_exposure": {}
+    }
+  }
+}
+```
+
+- Transaction simulation, risk analysis
