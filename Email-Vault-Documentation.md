@@ -1,3 +1,5 @@
+## OPERATIONS DOCUMENTATION HERE IS NOT UP-TO-DATE
+## SOME OPERATIONS NOW HAVE PASSWORDS
 ## A/M
 V1 account's data is currently stored in our `identities` collection. Each document has a `meta` property that stores data about the user's email. Our main goal is to move all email-related data outside of the `identities` collection into `emailVaults`
 The initial idea is outlined [here](https://github.com/AmbireTech/relayer/issues/445) but is not up-to-date and some parts are deprecated
