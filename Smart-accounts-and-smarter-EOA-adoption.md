@@ -1,6 +1,6 @@
 # Motivation
 
-This file serves as a helping point for supporting smart accounts and smarter EOAs fully. If you are a dapp developer and choose to support this list, you will enable support all smart accounts, not only Ambire Wallet.  
+This file serves as a helping point for supporting smart accounts and smarter EOAs fully. If you are a dapp developer and choose to support this list, you will enable support for all smart accounts, not only Ambire Wallet.  
 
 # Accessing Ambire
 
