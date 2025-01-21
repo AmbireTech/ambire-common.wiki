@@ -9,7 +9,7 @@ Code with access for the extension: ...
 # EIP-6942: Full Smart Account Signature Support
 
 EIP-6942 is an extension of EIP-1271, not a replacement!  
-EIP-1271 is used to validate smart account signatures once the smart account is already deployed. But there's a small problem with this - many smart accounts prefer the counterfactual way of doing things - calculate the address of the user and allow him to deposit funds into his account before deployment. So the unpleasant predicament comes when the user goes to a dapp with an account that's not deployed and the dapp requests a signature validation. That signature validation fails and the user is left wandering what he got wrong.
+EIP-1271 is used to validate smart account signatures once the smart account is already deployed. But there's a small problem with this: many smart accounts prefer the counterfactual way of doing things - calculate the address of the user and allow him to deposit funds into his account before deployment. So the unpleasant predicament comes when the user goes to a dapp with an account that's not deployed and the dapp requests a signature validation. That signature validation fails and the user is left wandering what he got wrong.
 
 EIP-6492 validates all kinds of signatures: 
 * standard ECDSA EOA signatures for EOA accounts
