@@ -26,4 +26,24 @@ Using viem's `verifyMesage`, you get all the functionality above so you don't ha
 
 The EIP: https://eips.ethereum.org/EIPS/eip-6492  
 
+# EIP-5792: Wallet Call API (transaction batching)
+
+This EIP opens a communication between the dapp & the wallet that allows the dapp to easily send a batch of transaction to be executed atomically by the wallet. The wallet then responds back with an unique identifier the dapp can use to query the wallet back for the result. Finally, the dapp receives a transaction hash so it can query the blockchain by itself to confirm the result has been successful.  
+
+Take a look at this beauty by the revoke.cash team in combination with a smart wallet:  
+https://x.com/RevokeCash/status/1879536048080134265
+
+A bunch of revokes happen in a single transaction.
+
+Another example is Approve + Another action in the same transaction, presented by LiDo:  
+https://x.com/AmbireWallet/status/1879904244062736580
+
+Support:
+* viem :heavy_check_mark: 
+* thirdweb :heavy_check_mark: 
+* ethers.js :x:
+
+Again we recommend viem. Part of their team aslo contributed to the EIP itself
+
+The EIP: https://eips.ethereum.org/EIPS/eip-5792
 
