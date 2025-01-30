@@ -47,3 +47,11 @@ Again we recommend viem. Part of their team aslo contributed to the EIP itself
 
 The EIP: https://eips.ethereum.org/EIPS/eip-5792
 
+# EIP-2470 Singleton Factory
+
+If you are a network developer and you are reading this: the singleton helps smart accounts to retain their address across chains.  
+The singleton factory is a deployer that makes sure the smart contracts of the wallet are deployed with the same addresses, hence the wallet addresses of the users will also be the same. To deploy the singleton, a pre EIP-155 transaction has been signed (without chain id). Most chains automatically block replay unprotected transactions as they are unsafe. This one though is meant with good intentions and having the singleton on a chain will greatly increase the chances of wallet providers actually launching on the chain.
+
+You can deploy the singleton in a few easy steps from here:  
+https://eips.ethereum.org/EIPS/eip-2470
+
