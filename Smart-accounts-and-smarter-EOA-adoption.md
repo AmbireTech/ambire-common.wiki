@@ -5,6 +5,7 @@ This file serves as a helping point for supporting smart accounts and smarter EO
 # Accessing Ambire
 
 Code with access for the extension: 11b04ef80555
+https://www.ambire.com/get-extension
 
 # EIP-6942: Full Smart Account Signature Support
 
