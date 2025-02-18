@@ -48,6 +48,12 @@ Again we recommend viem. Part of their team aslo contributed to the EIP itself
 
 The EIP: https://eips.ethereum.org/EIPS/eip-5792
 
+# Allowing Gas Abstraction 
+
+Some apps check if account has native tokens for covering gas fees before building a transaction - this breaks the gas abstraction since user cannot proceed with the transaction. 
+
+To enable smarter EOAs and smart account gas abstraction fully, app should not check this.
+
 # EIP-2470 Singleton Factory
 
 If you are a network developer and you are reading this: the singleton helps smart accounts to retain their address across chains.  
